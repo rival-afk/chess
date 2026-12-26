@@ -3,6 +3,8 @@ use crate::types::Color::*;
 use crate::types::Piece;
 use crate::types::sq_from_str;
 use crate::types::sq_to_str;
+use crate::types::Move;
+
 
 pub const WK: u8 = 0b0001; // 1
 pub const WQ: u8 = 0b0010; // 2
@@ -174,6 +176,14 @@ impl Board {
         fen.push_str(&self.fullmove_number.to_string());
 
         return fen
+    }
+
+    pub fn make_move(&mut self, m: Move) -> Undo {
+        let piece = self.pieces[m.from].unwrap();
+
+
+
+        let rollback: Undo = Undo { captured: self.pieces, castling: self.castling, ep_square: self.ep_square,  halfmove_clock: self.halfmove_clock, fullmove_number: self.fullmove_number };
     }
 }
 
