@@ -10,7 +10,15 @@ pub enum Figures { Pawn, Knight, Bishop, Rook, Queen, King }
 pub struct Piece { pub color: Color, pub kind: Figures }
 
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
-pub struct Move { pub from: u8, pub to: u8, pub promo: Option<Figures> }
+pub enum MoveFlag {
+    Normal,
+    DoublePawnPush,
+    EnPassant,
+    Castle,
+}
+
+#[derive(Copy, Clone, PartialEq, Eq, Debug)]
+pub struct Move { pub from: u8, pub to: u8, pub promo: Option<Figures>, pub flag: MoveFlag }
 
 pub fn line(sq: u8) -> u8 {
     return (sq - (sq % 8)) / 8;
